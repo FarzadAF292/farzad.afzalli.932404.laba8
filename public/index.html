@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Track your reading sessions and book progress.">
+    <title>Reading Tracker</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/script.js" defer></script>
+</head>
+
+<body>
+    <header class="top">
+        <div class="wrap top-inner"><a class="brand" href="/">folio<span>.</span></a><span class="tagline">YOUR READING
+                JOURNAL</span><button id="theme" class="secondary" aria-label="Switch color theme">Theme</button></div>
+    </header>
+    <main class="wrap">
+        <section class="intro">
+            <div>
+                <p class="eyebrow">PERSONAL LIBRARY / 01</p>
+                <h1>Make time for<br><em>good books.</em></h1>
+                <p>Keep track of every chapter, one page at a time.</p>
+            </div><button id="add" class="primary">+ Add reading record</button>
+        </section>
+        <section aria-labelledby="overview">
+            <div class="section-head">
+                <h2 id="overview">Reading overview</h2>
+                <div class="filters"><label for="period">Period</label><select id="period">
+                        <option value="all">All time</option>
+                        <option value="week">Week</option>
+                        <option value="month">Month</option>
+                    </select><label for="anchor">Reference date</label><input id="anchor" type="date"></div>
+            </div>
+            <p id="status" role="status" aria-live="polite"></p>
+            <div class="stats">
+                <article><span>Pages read</span><strong id="pages">0</strong><small>In selected period</small></article>
+                <article><span>Books read</span><strong id="books">0</strong><small>Distinct titles</small></article>
+                <article><span>Reading days</span><strong id="days">0</strong><small>Days with activity</small>
+                </article>
+                <article><span>Sessions</span><strong id="records">0</strong><small>Reading records</small></article>
+            </div>
+        </section>
+        <div class="dashboard">
+            <section class="panel" aria-labelledby="calendar-title">
+                <div class="section-head">
+                    <h2 id="calendar-title">Reading calendar</h2>
+                    <div class="month-nav"><button id="prev" class="secondary"
+                            aria-label="Previous month">‹</button><button id="next" class="secondary"
+                            aria-label="Next month">›</button></div>
+                </div>
+                <p id="month-label"></p>
+                <div id="calendar" class="calendar" aria-label="Reading activity calendar"></div>
+                <p class="muted">Highlighted days show pages read, regardless of the overview filter.</p>
+            </section>
+            <section class="panel" aria-labelledby="progress-title">
+                <h2 id="progress-title">Book progress</h2>
+                <p class="muted">All-time pages read against your personal book goals.</p>
+                <div id="progress"></div>
+            </section>
+        </div>
+        <section class="panel" aria-labelledby="logs-title">
+            <div class="section-head">
+                <h2 id="logs-title">Reading records</h2><span id="count" class="muted"></span>
+            </div>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Book &amp; notes</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Pages</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logs"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <footer class="wrap">Folio · Reading Tracker · Lab 8 / Variant 16</footer>
+    <dialog id="record-dialog" aria-labelledby="record-title">
+        <form id="record-form">
+            <div class="section-head">
+                <h2 id="record-title">Add reading record</h2><button type="button" class="secondary close"
+                    aria-label="Close dialog">×</button>
+            </div><label for="book-title">Book title</label><input id="book-title" required maxlength="200"><label
+                for="pages-read">Pages read in this session</label><input id="pages-read" type="number" min="1"
+                max="1000000" step="1" required><label for="reading-date">Date</label><input id="reading-date"
+                type="date" required><label for="notes">Notes (optional)</label><textarea id="notes" maxlength="2000"
+                rows="3"></textarea>
+            <p id="form-error" role="alert"></p>
+            <div class="actions"><button type="button" class="secondary close">Cancel</button><button class="primary"
+                    type="submit">Save record</button></div>
+        </form>
+    </dialog>
+    <dialog id="goal-dialog" aria-labelledby="goal-title">
+        <form id="goal-form">
+            <h2 id="goal-title">Set book goal</h2>
+            <p id="goal-book"></p><label for="total-pages">Total pages / reading goal</label><input id="total-pages"
+                type="number" required min="1" max="1000000" step="1">
+            <p id="goal-error" role="alert"></p>
+            <div class="actions"><button type="button" class="secondary close">Cancel</button><button class="primary"
+                    type="submit">Save goal</button></div>
+        </form>
+    </dialog>
+    <dialog id="delete-dialog" aria-labelledby="delete-title">
+        <h2 id="delete-title">Delete reading record?</h2>
+        <p id="delete-text"></p>
+        <p id="delete-error" role="alert"></p>
+        <div class="actions"><button class="secondary close">Cancel</button><button id="confirm-delete"
+                class="danger">Delete record</button></div>
+    </dialog>
+</body>
+
+</html>
